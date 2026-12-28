@@ -75,6 +75,6 @@ export function useMe() {
 
 export function roleDashboardPath(role?: string | null): string {
   if (role === "admin") return "/dashboard/admin";
-  if (role === "vendor") return "/dashboard/vendor";
-  return "/dashboard/customer";
+  if (role === "seller" || role === "vendor") return "/dashboard/seller";
+  return "/dashboard/user";
 }
