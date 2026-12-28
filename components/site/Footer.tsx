@@ -1,61 +1,13 @@
-import Link from "next/link";
-import { Flame, MapPin } from "lucide-react";
-
-export default function Footer() {
-  return (
-    <footer className="mt-auto border-t border-border bg-card">
-      <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3">
-        <div>
-          <Link href="/" className="flex items-center gap-2">
-            <span className="flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground">
-              <Flame className="size-5" />
-            </span>
-            <span className="font-display text-2xl font-bold text-primary">
-              Pizza<span className="text-orange-600">Hub</span>
-            </span>
-          </Link>
-          <p className="mt-3 max-w-xs text-sm text-muted-foreground">
-            Fresh pies from local vendors, ordered in minutes and delivered hot to your door.
-          </p>
-          <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
-            <MapPin className="size-4" /> Serving neighborhoods across the city
-          </p>
-        </div>
-        <div>
-          <h3 className="font-display text-lg font-semibold">Explore</h3>
-          <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-            <li><Link href="/" className="hover:text-primary">Home</Link></li>
-            <li><Link href="/menu" className="hover:text-primary">Browse Menu</Link></li>
-            <li><Link href="/favorites" className="hover:text-primary">My Favorites</Link></li>
-            <li><Link href="/sign-up" className="hover:text-primary">Become a Vendor</Link></li>
-          </ul>
-        </div>
-        <div>
-          <h3 className="font-display text-lg font-semibold">Good to know</h3>
-          <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-            <li>Free plan vendors publish up to 3 active items.</li>
-            <li>Premium vendors get unlimited items and featured placement.</li>
-            <li>Every new item is reviewed by our team before it goes live.</li>
-          </ul>
-          <div className="mt-4 flex items-center gap-3">
-            <span className="text-sm text-muted-foreground">Follow us</span>
-            <a
-              href="https://x.com"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="PizzaHub on X"
-              className="flex size-9 items-center justify-center rounded-full bg-foreground text-background hover:bg-primary hover:text-primary-foreground"
-            >
-              <svg viewBox="0 0 24 24" className="size-4 fill-current" aria-hidden="true">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-      <div className="border-t border-border py-4 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} PizzaHub. Made fresh daily.
-      </div>
-    </footer>
-  );
+"use client";
+import Link from "next/link"; import {useState} from "react"; import {Tag,MapPin,Mail,Phone,Globe,AtSign,Play} from "lucide-react"; import {toast} from "sonner";
+export default function Footer(){ const [email,setEmail]=useState("");
+ return <footer className="mt-auto border-t border-border bg-card"><div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-4">
+  <div><Link href="/" className="flex items-center gap-2"><span className="flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground"><Tag className="size-5"/></span><span className="font-display text-2xl font-bold text-primary">Beche<span className="text-amber-600">daw</span>.com</span></Link>
+  <p className="mt-3 max-w-xs text-sm text-muted-foreground">Bangladesh&apos;s community buy &amp; sell marketplace. Pre-loved finds, verified sellers, secure Stripe payments.</p>
+  <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground"><MapPin className="size-4"/> Dhaka, Bangladesh</p><p className="flex items-center gap-2 text-sm text-muted-foreground"><Mail className="size-4"/> hello@bechedaw.com</p><p className="flex items-center gap-2 text-sm text-muted-foreground"><Phone className="size-4"/> +880 1XXX-XXXXXX</p></div>
+  <div><h3 className="font-display text-lg font-semibold">Quick Links</h3><ul className="mt-3 space-y-2 text-sm text-muted-foreground"><li><Link href="/" className="hover:text-primary">Home</Link></li><li><Link href="/browse" className="hover:text-primary">Browse Listings</Link></li><li><Link href="/categories" className="hover:text-primary">Categories</Link></li><li><Link href="/become-seller" className="hover:text-primary">Become a Seller</Link></li></ul></div>
+  <div><h3 className="font-display text-lg font-semibold">Company</h3><ul className="mt-3 space-y-2 text-sm text-muted-foreground"><li><Link href="/about" className="hover:text-primary">About Us</Link></li><li><Link href="/contact" className="hover:text-primary">Contact</Link></li><li><Link href="/terms" className="hover:text-primary">Terms &amp; Conditions</Link></li><li><Link href="/unauthorized" className="hover:text-primary">Privacy</Link></li></ul>
+  <div className="mt-4 flex items-center gap-3"><a href="https://x.com" target="_blank" rel="noreferrer" aria-label="Bechedaw on X" className="flex size-9 items-center justify-center rounded-full bg-foreground text-background hover:bg-primary"><svg viewBox="0 0 24 24" className="size-4 fill-current"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook" className="flex size-9 items-center justify-center rounded-full border hover:bg-muted"><Globe className="size-4"/></a><a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram" className="flex size-9 items-center justify-center rounded-full border hover:bg-muted"><AtSign className="size-4"/></a><a href="https://youtube.com" target="_blank" rel="noreferrer" aria-label="YouTube" className="flex size-9 items-center justify-center rounded-full border hover:bg-muted"><Play className="size-4"/></a></div></div>
+  <div><h3 className="font-display text-lg font-semibold">Newsletter</h3><p className="mt-3 text-sm text-muted-foreground">Fresh listings &amp; deals in your inbox.</p><form className="mt-3 flex gap-2" onSubmit={e=>{e.preventDefault(); if(email.includes("@")){toast.success("Subscribed! Welcome to Bechedaw."); setEmail("");} else toast.error("Enter a valid email");}}><input value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email address" className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none"/><button className="rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground">Subscribe</button></form></div>
+ </div><div className="border-t border-border py-4 text-center text-xs text-muted-foreground">© {new Date().getFullYear()} Bechedaw.com — Community Buy &amp; Sell Marketplace</div></footer>;
 }
