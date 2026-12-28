@@ -1,0 +1,5 @@
+"use client"; import {useEffect,useState} from "react"; import {apiFetch,type Listing} from "@/lib/api"; import ListingCard from "@/components/site/ListingCard"; import RoleGuard from "@/components/auth/RoleGuard";
+export default function WishlistPage(){ const [items,setItems]=useState<Listing[]>([]); const [loading,setLoading]=useState(true);
+ useEffect(()=>{ apiFetch<{listings:Listing[]}>("/api/wishlist").then(d=>setItems(d.listings||[])).catch(()=>{}).finally(()=>setLoading(false)); },[]);
+ return <RoleGuard><main className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6"><h1 className="font-display text-3xl font-bold">My Wishlist</h1>
+ {loading?<div className="mt-6 h-40 animate-pulse rounded-2xl bg-muted"/>:items.length?<div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{items.map(l=><ListingCard key={l.id||l._id} listing={l}/>)}</div>:<p className="mt-6 rounded-2xl border border-dashed p-8 text-center text-muted-foreground">Nothing saved yet — tap the heart on a listing.</p>}</main></RoleGuard>; }
