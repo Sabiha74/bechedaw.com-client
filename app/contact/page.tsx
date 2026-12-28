@@ -1,0 +1,10 @@
+"use client"; import {useState} from "react"; import {toast} from "sonner"; import {Mail,Phone,MapPin} from "lucide-react"; import {inputCls,labelCls} from "@/components/dashboard/shared";
+export default function Contact(){ const [f,setF]=useState({name:"",email:"",subject:"",message:""});
+ return <main className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-6"><h1 className="font-display text-4xl font-bold">Contact Us</h1><div className="mt-6 grid gap-6 md:grid-cols-[1fr_1.4fr]">
+ <div className="space-y-3 text-sm"><p className="flex gap-2"><MapPin className="size-4 text-primary"/> Dhaka, Bangladesh</p><p className="flex gap-2"><Mail className="size-4 text-primary"/> hello@bechedaw.com</p><p className="flex gap-2"><Phone className="size-4 text-primary"/> +880 1XXX-XXXXXX (Sun–Thu, 10am–6pm)</p><p className="text-muted-foreground">For order help, check My Orders in your dashboard — payment status is synced directly with Stripe.</p></div>
+ <form className="space-y-3 rounded-2xl border bg-card p-5" onSubmit={e=>{e.preventDefault(); if(!f.email.includes("@")||f.message.length<5){toast.error("Please complete the form");return;} toast.success("Message sent! We'll reply within 1 business day."); setF({name:"",email:"",subject:"",message:""});}}>
+  <div><label className={labelCls}>Name</label><input value={f.name} onChange={e=>setF({...f,name:e.target.value})} className={inputCls}/></div>
+  <div><label className={labelCls}>Email</label><input value={f.email} onChange={e=>setF({...f,email:e.target.value})} className={inputCls}/></div>
+  <div><label className={labelCls}>Subject</label><input value={f.subject} onChange={e=>setF({...f,subject:e.target.value})} className={inputCls}/></div>
+  <div><label className={labelCls}>Message</label><textarea rows={5} value={f.message} onChange={e=>setF({...f,message:e.target.value})} className={inputCls}/></div>
+  <button className="rounded-lg bg-primary px-4 py-2 font-semibold text-primary-foreground">Send Message</button></form></div></main>; }

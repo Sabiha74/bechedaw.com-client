@@ -1,0 +1,6 @@
+export default function Terms(){ return <main className="mx-auto w-full max-w-3xl px-4 py-12 sm:px-6"><h1 className="font-display text-4xl font-bold">Terms &amp; Conditions</h1><div className="mt-4 space-y-4 text-sm leading-relaxed text-muted-foreground">
+ <p><strong className="text-foreground">1. Marketplace:</strong> Bechedaw.com connects buyers and sellers. Listings are approved by admins before publication; sellers must describe condition honestly.</p>
+ <p><strong className="text-foreground">2. Payments:</strong> Payments are processed by Stripe. Prices are taken from listing records on our server. Payment is confirmed only after backend verification with Stripe — landing on a success page alone is not proof of payment.</p>
+ <p><strong className="text-foreground">3. Delivery &amp; reviews:</strong> Sellers ship confirmed orders; buyers confirm delivery before reviewing. One review per delivered order.</p>
+ <p><strong className="text-foreground">4. Prohibited items:</strong> Illegal, stolen, counterfeit or unsafe goods are removed and accounts may be banned.</p>
+ <p><strong className="text-foreground">5. Accounts:</strong> Role and seller-status decisions are made by administrators. Pending sellers cannot list products.</p></div></main>; }
