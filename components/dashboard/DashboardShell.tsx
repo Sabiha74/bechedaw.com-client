@@ -54,7 +54,7 @@ function ShellContent({
   const profile = (
     <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-3">
       {user.image ? (
-        // eslint-disable-next-line @next/next/no-img-element
+        
         <img src={user.image} alt={user.name} className="size-11 rounded-full object-cover" />
       ) : (
         <span className="flex size-11 items-center justify-center rounded-full bg-primary text-base font-bold text-primary-foreground">
@@ -66,7 +66,7 @@ function ShellContent({
         <p className="truncate text-xs text-muted-foreground">{user.businessName || user.email}</p>
         <p className="text-xs font-medium text-primary capitalize">
           {user.role}
-          {user.role === "vendor" ? ` · ${user.subscriptionPlan === "premium" ? "Premium" : "Free"} plan` : ""}
+          {user.role === "seller" ? ` · ${user.sellerStatus || ""}` : ""}
         </p>
       </div>
     </div>

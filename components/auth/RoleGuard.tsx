@@ -50,12 +50,12 @@ export default function RoleGuard({
     );
   }
 
-  if (user.isBlocked) {
+  if (user.isBlocked || user.isBanned) {
     return (
       <main className="mx-auto w-full max-w-md px-4 py-24 text-center">
         <h1 className="font-display text-3xl font-bold">Account blocked</h1>
         <p className="mt-3 text-muted-foreground">
-          Your PizzaHub account has been blocked by an administrator, so protected features are unavailable. Please contact support if you think this is a mistake.
+          Your Bechedaw account has been blocked by an administrator, so protected features are unavailable. Please contact support if you think this is a mistake.
         </p>
         <Button className="mt-6" render={<Link href="/" />}>
           Back to Home
