@@ -19,7 +19,7 @@ interface ApiOptions{method?:string;body?:unknown;formData?:FormData;auth?:boole
 export async function apiFetch<T=unknown>(path:string,options:ApiOptions={}):Promise<T>{
  const {method="GET",body,formData,auth=true}=options;
  const doFetch=async(token:string|null)=>{ const headers:Record<string,string>={}; if(token)headers.Authorization=`Bearer ${token}`; if(body!==undefined)headers["Content-Type"]="application/json";
-  return fetch(`${API_URL}${path}`,{method,headers,credentials:"include",body:formData??(body!==undefined?JSON.stringify(body):undefined)}); };
+  return fetch(`${API_URL}${path}`,{method,headers,credentials:"include",cache:"no-store",body:formData??(body!==undefined?JSON.stringify(body):undefined)}); };
  let token=auth?await getJwtToken():null; let res=await doFetch(token);
  if(res.status===401&&auth){ clearJwtToken(); token=await getJwtToken(); if(token)res=await doFetch(token); }
  const data=await res.json().catch(()=>null); if(!res.ok)throw new Error(data?.message||`Request failed (${res.status})`); return data as T;
